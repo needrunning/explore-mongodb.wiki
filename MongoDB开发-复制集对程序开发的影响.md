@@ -11,7 +11,8 @@
 ### 复制集的基本概念
 谈到复制集，它是副本的集合，分布式系统的基本属性之一。
 
-### 副本（Replica）是分布式系统最常见的概念之一，指分布式系统对数据和服务提供的一种冗余方式。在常见的分布式系统中，为了对外提供高可用的服务，我们往往会对数据和服务进行副本处理。有副本的概念，就会关联到副本数据一致性问题。
+### 副本（Replica）
+副本是分布式系统最常见的概念之一，指分布式系统对数据和服务提供的一种冗余方式。在常见的分布式系统中，为了对外提供高可用的服务，我们往往会对数据和服务进行副本处理。有副本的概念，就会关联到副本数据一致性问题。
 
 MongoDb环境下，我们很容易从公开资料查询到复制集的基本你含义
 
@@ -49,6 +50,7 @@ Do not run an arbiter on systems that also host the primary or the secondary mem
 这是Mongo官方更推荐的部署结构
 
 ![复制集](https://upload-images.jianshu.io/upload_images/5651-6cc8327b39d3cade.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/700/format/webp)
+
 
 ![仲裁](https://upload-images.jianshu.io/upload_images/5651-6ee737e8b5091341.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/700/format/webp)
 
