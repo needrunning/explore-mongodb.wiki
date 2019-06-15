@@ -8,10 +8,10 @@
 
 `2 关注数据库连接字符串`
 
-###复制集的基本概念
+### 复制集的基本概念
 谈到复制集，它是副本的集合，分布式系统的基本属性之一。
 
-###副本（Replica）是分布式系统最常见的概念之一，指分布式系统对数据和服务提供的一种冗余方式。在常见的分布式系统中，为了对外提供高可用的服务，我们往往会对数据和服务进行副本处理。有副本的概念，就会关联到副本数据一致性问题。
+### 副本（Replica）是分布式系统最常见的概念之一，指分布式系统对数据和服务提供的一种冗余方式。在常见的分布式系统中，为了对外提供高可用的服务，我们往往会对数据和服务进行副本处理。有副本的概念，就会关联到副本数据一致性问题。
 
 MongoDb环境下，我们很容易从公开资料查询到复制集的基本你含义
 
@@ -21,7 +21,7 @@ MongoDB 复制（副本集）MongoDB复制是将数据同步在多个服务器�
 
 复制还允许您从硬件故障和服务中断中恢复数据
 
-###副本集角色
+### 副本集角色
 MongoDB副本集是一组mongod进程的集合，它通过一系列机制实现了高可用。
 
 mongod is the primary daemon process for the MongoDB system. It handles data requests, manages data access, and performs background management operations.
@@ -30,7 +30,7 @@ mongod is the primary daemon process for the MongoDB system. It handles data req
 
 
 
-###复制集与主从结构的关系
+### 复制集与主从结构的关系
 两者属于不同的MongoDb数据库结构，主从结构已经不被官方推荐
 
 Deprecated since version 3.6: MongoDB 3.6 deprecates the use of master-slave replication.Master-slave replication has been deprecated for components of sharded clusters since MongoDB 3.2.
@@ -52,7 +52,7 @@ Do not run an arbiter on systems that also host the primary or the secondary mem
 
 ![仲裁](https://upload-images.jianshu.io/upload_images/5651-6ee737e8b5091341.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/700/format/webp)
 
-###复制集
+### 复制集
 
 关注数据库连接字符串
 
@@ -67,7 +67,7 @@ Do not run an arbiter on systems that also host the primary or the secondary mem
 
 试想运维给到开发的数据库连接串是一组配置，那我们如何集成到应用程序中？
 
-基础设置
+### 基础设置
 对于PHP应用来讲，框架使用YII2，驱动使用yii2-mongodb
 
 https://www.yiiframework.com/extension/yiisoft/yii2-mongodb
@@ -76,7 +76,7 @@ Github地址
 
 https://github.com/yiisoft/yii2-mongodb
 
-安装
+### 安装
 
 Either run
 
@@ -86,9 +86,9 @@ or add
 
 "yiisoft/yii2-mongodb": "~2.1.0"
 
-连接字符串
+### 连接字符串
 
-直连方式
+#### 直连方式
 
 return [
 
@@ -104,7 +104,7 @@ return [
 
 ];
 
-复制集连接
+#### 复制集连接
 
 return [
 
@@ -114,7 +114,7 @@ return [
 
 ];
 
-问题来了
+### 问题来了
 1 应该都连接，还是只连接一台数据库实例即可？
 
 生产环境下，复制集合实例有3个，我们都配到了连接串中。是否应该只连接一台，我个人也没有很好的解释，理论上应用只需要一个入口即可，后续都交给数据库处理。
@@ -135,5 +135,17 @@ https://docs.mongodb.com/manual/reference/connection-string/ 官方有针对连�
 
 ![连接参数](https://upload-images.jianshu.io/upload_images/5651-dc996dc520536a36.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1000/format/webp)
 
+### 生产环境下关于options参数
 
+我们在生产环境下，参数replicaSet，connectTimeoutMS，socketTimeoutMS都没有配置。
 
+### 官方文档
+https://docs.mongodb.com/manual/replication/
+
+https://docs.mongodb.com/manual/core/replica-set-members/
+
+https://docs.mongodb.com/manual/reference/connection-string/
+
+文章中的观点有不严谨之处，欢迎评论沟通，关于副本集，笔者也是在不断探索中。
+
+抱着不确定性思维，学习MongoDb数据库的基本态度应该边学习，边实践，边参考，边改进，在问题中成长。
